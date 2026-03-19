@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sickle Cell Disease - NELA</title>
+    <meta name="description"
+        content="Learn about Sickle Cell Disease, Sickle Cell Trait, complications, treatments, and more. Understanding the journey of sickle cell warriors.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav scrolled" id="mainNav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="logo.jpg" alt="NELA Logo" class="nav-logo-image">
+                <span><span class="logo-accent">NEL</span>A</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="sickle-cell.html" class="nav-link active">Sickle Cell</a></li>
+                    <li><a href="programs.html" class="nav-link">Programs</a></li>
+                    <li><a href="sponsorship.html" class="nav-link">Support Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="contact.html#donate" class="btn-donate">Donate Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero-scd">
+        <div class="container-narrow">
+            <h1
+                style="color: var(--color-white); font-family: var(--font-display); font-weight: 900; margin-bottom: var(--space-md);">
+                Sickle Cell Disease</h1>
+            <p style="font-size: 1.25rem; color: rgba(255, 255, 255, 0.9); max-width: 700px; margin: 0 auto;">
+                Understanding the journey of sickle cell warriors</p>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="scd-intro">
+        <div class="container-narrow">
+            <div style="text-align: center; margin-bottom: var(--space-xl);">
+                <p
+                    style="font-size: 1.5rem; font-family: var(--font-display); font-style: italic; color: var(--color-navy); line-height: 1.6; margin-bottom: var(--space-lg);">
+                    "Furthering our cause is the most important goal of our organization. We seek to support, empower,
+                    and provide high quality resources to our community in a safe and secure environment. Our success
+                    isn’t measured in terms of wealth or profit margin, but by the value we provide to those we serve."
+                </p>
+                <p
+                    style="font-weight: 700; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.1em;">
+                    — Eugenia Jones White</p>
+            </div>
+            <div style="font-size: 1.25rem; line-height: 1.9; color: var(--color-slate);">
+                <p>
+                    Sickle cell disease is an inherited blood disorder that affects red blood cells. People with sickle
+                    cell disease have red blood cells that contain mostly hemoglobin S, an abnormal type of hemoglobin.
+                    Sometimes these red blood cells become sickle-shaped (crescent shaped) and have difficulty passing
+                    through small blood vessels.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accordion Content -->
+    <section class="accordion-section">
+        <div class="container">
+            <div class="accordion-container">
+
+                <!-- What is SCD -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <h3>What is Sickle Cell Disease?</h3>
+                        <div class="accordion-icon"></div>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Sickle cell disease is an inherited disorder that affects red blood cells. People with sickle
+                            cell disease have red blood cells that become hard and pointed instead of soft and round.
+                            Sickle cells cause anemia, pain and many other problems. When sickle-shaped cells block
+                            small blood vessels, less blood can reach that part of the body. Tissue that does not
+                            receive a normal blood flow eventually becomes damaged. This is what causes the
+                            complications of sickle cell disease. There is currently no universal cure for sickle cell
+                            disease.</p>
+                    </div>
+                </div>
+
+                <!-- What is SCT -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <h3>What is Sickle Cell Trait?</h3>
+                        <div class="accordion-icon"></div>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Sickle cell trait (SCT) is not a disease, but having it means that a person has inherited the
+                            sickle cell gene from one of his or her parents. People with SCT usually do not have any of
+                            the symptoms of sickle cell disease (SCD) and live a normal life. If you have sickle cell
+                            trait, you have inherited the gene for sickle cell disease. Sickle cell trait does not turn
+                            into sickle cell disease. If someone has sickle cell trait and his partner has sickle cell
+                            trait they may produce a child with sickle cell disease.</p>
+                    </div>
+                </div>
+
+                <!-- Complications -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <h3>Complications</h3>
+                        <div class="accordion-icon"></div>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Sickle cells are destroyed rapidly in the body of people with the disease causing anemia,
+                            jaundice and the formation of gallstones. The sickle cells also block the flow of blood
+                            through vessels resulting in lung tissue damage (acute chest syndrome), pain episodes
+                            (commonly in the arms, legs, chest and abdomen), stroke and priapism (painful prolonged and
+                            unwanted erection). It also causes damage to most organs including the spleen, kidneys, eyes
+                            and liver. Damage to the spleen makes sickle cell disease patients, especially young
+                            children, easily infected by certain bacteria. Therefore, any fever in someone with sickle
+                            cell disease must be taken very seriously.</p>
+                    </div>
+                </div>
+
+                <!-- Treatment -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <h3>Treatment</h3>
+                        <div class="accordion-icon"></div>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Health maintenance for patients with sickle cell disease starts with early diagnosis,
+                            preferably in the newborn period and includes penicillin prophylaxis, vaccination against
+                            pneumococcus bacteria and folic acid supplementation. Treatment of complications often
+                            includes antibiotics, pain management, intravenous fluids, blood transfusion and surgery all
+                            backed by psychosocial support. Like all patients with chronic disease, patients are best
+                            managed in a comprehensive multi-disciplinary program of care.</p>
+                    </div>
+                </div>
+
+                <!-- Blood Transfusions -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <h3>Blood Transfusions</h3>
+                        <div class="accordion-icon"></div>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Blood transfusions help benefit sickle cell disease patients by reducing recurrent pain
+                            crises, risk of stroke and other complications. Because red blood cells contain iron, and
+                            there is no natural way for the body to eliminate it, patients who receive repeated blood
+                            transfusions can accumulate iron in the body until it reaches toxic levels. It is important
+                            to remove excess iron from the body, because it can gather in the heart, liver, and other
+                            organs and may lead to serious organ damage and even death. Treatments are available to
+                            eliminate iron overload.</p>
+                    </div>
+                </div>
+
+                <!-- Hydroxyurea -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <h3>Hydroxyurea Treatment</h3>
+                        <div class="accordion-icon"></div>
+                    </button>
+                    <div class="accordion-content">
+                        <p>A single randomized clinical trial of 299 patients with SCD demonstrated that compared to
+                            placebo, hydroxyurea was associated with lower annual rates of pain crises, pain episodes of
+                            acute chest syndrome and need for transfusions. Hydroxyurea was first approved by the FDA
+                            for SCD in 1998 and is now available for adults and children with sickle cell anemia.</p>
+                    </div>
+                </div>
+
+                <!-- Iron Overload -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <h3>Transfusional Iron Overload</h3>
+                        <div class="accordion-icon"></div>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Patients with sickle-cell disease (SCD) receiving chronic transfusions of red blood cells are
+                            at risk of developing transfusional iron overload over time. This is characterized by an
+                            increase of labile plasma iron in the body, which can lead to functional impairment in vital
+                            organs including the liver, heart, pancreas, thyroid, pituitary gland, and other endocrine
+                            organs. Buildup can lead to hepatic cirrhosis, cardiomyopathy, diabetes mellitus,
+                            hypoparathyroidism, impaired growth, infertility, hypogonadism and even death. An agent that
+                            chelates iron is needed to get rid of excess iron; there are currently two agents available
+                            (one intravenous and one oral).</p>
+                    </div>
+                </div>
+
+                <!-- FAQ section -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <h3>Frequently Asked Questions</h3>
+                        <div class="accordion-icon"></div>
+                    </button>
+                    <div class="accordion-content">
+                        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                            <div>
+                                <h4 style="color: var(--color-navy); margin-bottom: 0.5rem;">How many people have sickle
+                                    cell disease?</h4>
+                                <p>It is a global health problem. In the United States it is estimated that over 100,000
+                                    people have sickle cell disease. About 2,000 babies are born with the disease each
+                                    year in America.</p>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--color-navy); margin-bottom: 0.5rem;">How long does a person with
+                                    sickle cell disease live?</h4>
+                                <p>The average life expectancy in America has improved since all children are now
+                                    screened for it. Life expectancy has now increased to the mid 40 years of age range.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--color-navy); margin-bottom: 0.5rem;">Are people of African
+                                    descent the only group affected?</h4>
+                                <p>No. Sickle cell disease is present globally. Latinos have the second most common
+                                    incidence in the US. It also affects those of Portuguese, Spanish, French, Italian,
+                                    Greek, Turkish, Middle Eastern, and Asian ancestry. India has the third highest
+                                    prevalence in the world.</p>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--color-navy); margin-bottom: 0.5rem;">Is there a cure?</h4>
+                                <p>There is no universal cure. Those who are eligible for a bone marrow transplant do
+                                    have a chance at a cure. Research in gene therapy is currently underway.</p>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--color-navy); margin-bottom: 0.5rem;">What are some promising
+                                    treatment developments?</h4>
+                                <p>Recently, in 2017, the FDA approved Endari, which reduces the frequency of pain
+                                    episodes. Dozens of new treatments are currently under investigation.</p>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--color-navy); margin-bottom: 0.5rem;">Can people with sickle cell
+                                    disease live a productive life?</h4>
+                                <p>Yes. With a comprehensive multi-disciplinary program of care and a strong support
+                                    system, warriors can live productive and fulfilling lives.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-main">
+                    <h3 class="footer-logo">NELA</h3>
+                    <p class="footer-tagline">Making a difference today.</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/nelasicklecellanemiafoundation" aria-label="Facebook"
+                            target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/nelasicklecell/" aria-label="Instagram" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                        <a href="https://twitter.com/nelasicklecell" aria-label="Twitter" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="sickle-cell.html">Sickle Cell</a></li>
+                        <li><a href="programs.html">Our Programs</a></li>
+                        <li><a href="sponsorship.html">Support Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact</h4>
+                    <address class="footer-address">
+                        <p>1604 Winnsboro Road<br>Monroe, LA 71202</p>
+                        <p><a href="tel:318-322-0896">318-322-0896</a></p>
+                        <p><a href="mailto:info@monroesicklecell.org">info@monroesicklecell.org</a></p>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 by Northeast Louisiana Sickle Cell Anemia Foundation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

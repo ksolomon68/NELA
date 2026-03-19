@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Us - NELA Membership & Donation Plans</title>
+    <meta name="description"
+        content="Support NELA through our membership tiers and donation plans. Make a lasting impact in the fight against sickle cell anemia.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-hero-support {
+            padding: calc(100px + var(--space-xl)) 0 var(--space-xl);
+            background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-primary-dark) 100%);
+            color: var(--color-white);
+            text-align: center;
+        }
+
+        .sponsorship-tiers-section {
+            padding: var(--space-2xl) 0;
+        }
+
+        .tier-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+
+        .tier-card-premium {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.05) 0%, rgba(15, 23, 42, 0.02) 100%);
+            border: 2px solid rgba(196, 30, 58, 0.2);
+            padding: var(--space-lg);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .tier-card-premium:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-primary);
+        }
+
+        .tier-badge {
+            position: absolute;
+            top: var(--space-md);
+            right: var(--space-md);
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .tier-card-premium.featured {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: var(--color-white);
+            transform: scale(1.05);
+        }
+
+        .tier-card-premium.featured .tier-badge {
+            background: var(--color-gold);
+            color: var(--color-navy);
+        }
+
+        .tier-header {
+            margin-bottom: var(--space-md);
+        }
+
+        .tier-name-premium {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 900;
+            margin-bottom: var(--space-sm);
+            letter-spacing: 0.05em;
+            line-height: 1.1;
+        }
+
+        .tier-amount {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-slate);
+            margin-bottom: var(--space-md);
+        }
+
+        .tier-card-premium.featured .tier-amount {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .tier-benefits {
+            list-style: none;
+            margin-bottom: var(--space-lg);
+        }
+
+        .tier-benefits li {
+            padding: var(--space-sm) 0;
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .tier-card-premium.featured .tier-benefits li {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .tier-benefits svg {
+            width: 20px;
+            height: 20px;
+            color: var(--color-primary);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .tier-card-premium.featured .tier-benefits svg {
+            color: var(--color-gold);
+        }
+
+        .other-ways {
+            padding: var(--space-2xl) 0;
+            background: var(--color-off-white);
+        }
+
+        .ways-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+
+        .way-card {
+            background: var(--color-white);
+            padding: var(--space-lg);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .way-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .way-icon {
+            width: 60px;
+            height: 60px;
+            color: var(--color-primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .way-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .way-title {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .way-description {
+            color: var(--color-slate);
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav scrolled" id="mainNav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="logo.jpg" alt="NELA Logo" class="nav-logo-image">
+                <span><span class="logo-accent">NEL</span>A</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="sickle-cell.html" class="nav-link">Sickle Cell</a></li>
+                    <li><a href="programs.html" class="nav-link">Programs</a></li>
+                    <li><a href="sponsorship.html" class="nav-link active">Support Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="contact.html#donate" class="btn-donate">Donate Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero-support">
+        <div class="container-narrow">
+            <h1 class="hero-title" style="color: var(--color-white); font-size: clamp(2.5rem, 5vw, 4rem);">Support Our
+                Mission</h1>
+            <p style="font-size: 1.25rem; color: rgba(255, 255, 255, 0.9); margin-top: var(--space-md);">
+                Your generosity empowers us to serve families across Northeast Louisiana
+            </p>
+        </div>
+    </section>
+
+    <!-- Membership Tiers -->
+    <section class="sponsorship-tiers-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Membership Opportunities</span>
+                <h2 class="section-title">View Memberships</h2>
+                <p class="section-subtitle">Join our community of supporters making a lasting difference</p>
+            </div>
+
+            <div class="tier-cards" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                <!-- Active Member -->
+                <div class="tier-card-premium">
+                    <div class="tier-badge">Individual</div>
+                    <div class="tier-header">
+                        <h3 class="tier-name-premium">Active Member</h3>
+                        <p class="tier-amount">$30<span style="font-size: 1rem; font-weight: 400;">/month</span></p>
+                    </div>
+                    <ul class="tier-benefits">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>12 month membership for individuals</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Personalized Membership Card</span>
+                        </li>
+                    </ul>
+                    <a href="contact.html#donate" class="btn btn-primary" style="width: 100%; text-align: center;">Join
+                        Now</a>
+                </div>
+
+                <!-- Advisory Board -->
+                <div class="tier-card-premium">
+                    <div class="tier-badge">Individual</div>
+                    <div class="tier-header">
+                        <h3 class="tier-name-premium">Advisory Board</h3>
+                        <p class="tier-amount">$40<span style="font-size: 1rem; font-weight: 400;">/month</span></p>
+                    </div>
+                    <ul class="tier-benefits">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>24 month membership for individuals</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Personalized Membership Card</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Listing in Sickle Banquet Souvenir Booklet</span>
+                        </li>
+                    </ul>
+                    <a href="contact.html#donate" class="btn btn-primary" style="width: 100%; text-align: center;">Join
+                        Now</a>
+                </div>
+
+                <!-- Board Member -->
+                <div class="tier-card-premium featured">
+                    <div class="tier-badge">Popular</div>
+                    <div class="tier-header">
+                        <h3 class="tier-name-premium">Board Member</h3>
+                        <p class="tier-amount">$50<span style="font-size: 1rem; font-weight: 400;">/month</span></p>
+                    </div>
+                    <ul class="tier-benefits">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>24 month membership for individuals</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Personalized Membership Card</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Listing in Sickle Banquet Souvenir Booklet</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>2 tickets to Annual Sickle Cell Banquet</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Swag bag with an assortment of NELA paraphernalia</span>
+                        </li>
+                    </ul>
+                    <a href="contact.html#donate" class="btn btn-outline-large"
+                        style="width: 100%; text-align: center;">Join Now</a>
+                </div>
+
+                <!-- Organizations -->
+                <div class="tier-card-premium">
+                    <div class="tier-badge">Organization</div>
+                    <div class="tier-header">
+                        <h3 class="tier-name-premium">Organizations</h3>
+                        <p class="tier-amount">$100<span style="font-size: 1rem; font-weight: 400;">/month</span></p>
+                    </div>
+                    <ul class="tier-benefits">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Lifetime Membership for Individuals</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Personalized Membership Card</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Listing in Banquet Souvenir Booklet</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Swag bag with an assortment of NELA paraphernalia</span>
+                        </li>
+                    </ul>
+                    <a href="contact.html#donate" class="btn btn-primary" style="width: 100%; text-align: center;">Join
+                        Now</a>
+                </div>
+
+                <!-- Corporation -->
+                <div class="tier-card-premium">
+                    <div class="tier-badge">Corporate</div>
+                    <div class="tier-header">
+                        <h3 class="tier-name-premium">Corporation</h3>
+                        <p class="tier-amount">$200<span style="font-size: 1rem; font-weight: 400;">/month</span></p>
+                    </div>
+                    <ul class="tier-benefits">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>12 mo membership - Churches, Small Groups & Organizations</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Membership Certificate</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Half Page Color Ad in Banquet Souvenir Booklet</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Reserved table for 8 to Sickle Cell Banquet</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Listing on Banquet Signage</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Recognition during Banquet Promotions & Banquet</span>
+                        </li>
+                    </ul>
+                    <a href="contact.html#donate" class="btn btn-primary" style="width: 100%; text-align: center;">Join
+                        Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Other Ways to Give -->
+    <section class="other-ways">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Flexible Giving</span>
+                <h2 class="section-title">Other Ways to Support</h2>
+                <p class="section-subtitle">Every contribution makes a difference</p>
+            </div>
+
+            <div class="ways-grid">
+                <div class="way-card">
+                    <div class="way-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </div>
+                    <h3 class="way-title">Monthly Giving</h3>
+                    <p class="way-description">
+                        Become a sustaining supporter with an automatic monthly donation. Provide consistent support
+                        that helps us plan and serve more families.
+                    </p>
+                    <a href="contact.html"
+                        style="color: var(--color-primary); font-weight: 600; margin-top: var(--space-md); display: inline-block;">Set
+                        Up Monthly Gift →</a>
+                </div>
+
+                <div class="way-card">
+                    <div class="way-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="way-title">Legacy Giving</h3>
+                    <p class="way-description">
+                        Leave a lasting impact through planned giving, bequests, or by naming NELA in your will. Create
+                        a legacy that supports warriors for generations.
+                    </p>
+                    <a href="contact.html"
+                        style="color: var(--color-primary); font-weight: 600; margin-top: var(--space-md); display: inline-block;">Learn
+                        More →</a>
+                </div>
+
+                <div class="way-card">
+                    <div class="way-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="20" y1="8" x2="20" y2="14"></line>
+                            <line x1="23" y1="11" x2="17" y2="11"></line>
+                        </svg>
+                    </div>
+                    <h3 class="way-title">Honor & Memorial</h3>
+                    <p class="way-description">
+                        Honor a loved one or celebrate a special occasion with a tribute gift. We'll send a personalized
+                        acknowledgment to those you designate.
+                    </p>
+                    <a href="contact.html"
+                        style="color: var(--color-primary); font-weight: 600; margin-top: var(--space-md); display: inline-block;">Make
+                        a Tribute Gift →</a>
+                </div>
+
+                <div class="way-card">
+                    <div class="way-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                    <h3 class="way-title">Corporate Matching</h3>
+                    <p class="way-description">
+                        Many employers match charitable gifts. Double or triple your impact by checking if your company
+                        participates in a matching gift program.
+                    </p>
+                    <a href="contact.html"
+                        style="color: var(--color-primary); font-weight: 600; margin-top: var(--space-md); display: inline-block;">Check
+                        Eligibility →</a>
+                </div>
+
+                <div class="way-card">
+                    <div class="way-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </div>
+                    <h3 class="way-title">In-Kind Donations</h3>
+                    <p class="way-description">
+                        Support our programs with goods and services. We accept donations of supplies, professional
+                        services, and event items that benefit our community.
+                    </p>
+                    <a href="contact.html"
+                        style="color: var(--color-primary); font-weight: 600; margin-top: var(--space-md); display: inline-block;">Contact
+                        Us →</a>
+                </div>
+
+                <div class="way-card">
+                    <div class="way-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="way-title">Donate by Mail</h3>
+                    <p class="way-description">
+                        Prefer to give by check? Mail your tax-deductible contribution to: NELA, 1604 Winnsboro Road,
+                        Monroe, LA 71202. Please include your contact information for acknowledgment.
+                    </p>
+                    <a href="contact.html"
+                        style="color: var(--color-primary); font-weight: 600; margin-top: var(--space-md); display: inline-block;">Get
+                        Details →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="newsletter-section" id="donate">
+        <div class="container">
+            <div class="newsletter-grid" style="grid-template-columns: 1fr; text-align: center;">
+                <div class="newsletter-content">
+                    <h2 class="newsletter-title">Ready to Make a Difference?</h2>
+                    <p class="newsletter-description" style="max-width: 700px; margin: 0 auto var(--space-lg);">
+                        Your support directly impacts families across Northeast Louisiana. Every dollar helps us provide
+                        critical services, education, and hope to those affected by sickle cell disease.
+                    </p>
+                    <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
+                        <a href="contact.html#donate" class="btn btn-primary-large">Donate Now</a>
+                        <a href="contact.html" class="btn btn-outline-dark">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-main">
+                    <h3 class="footer-logo">NELA</h3>
+                    <p class="footer-tagline">Making a difference today.</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/nelasicklecellanemiafoundation" aria-label="Facebook"
+                            target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/nelasicklecell/" aria-label="Instagram" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                        <a href="https://twitter.com/nelasicklecell" aria-label="Twitter" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="sickle-cell.html">Sickle Cell</a></li>
+                        <li><a href="programs.html">Our Programs</a></li>
+                        <li><a href="sponsorship.html">Support Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact</h4>
+                    <address class="footer-address">
+                        <p>1604 Winnsboro Road<br>Monroe, LA 71202</p>
+                        <p><a href="tel:318-322-0896">318-322-0896</a></p>
+                        <p><a href="mailto:info@monroesicklecell.org">info@monroesicklecell.org</a></p>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 by Northeast Louisiana Sickle Cell Anemia Foundation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

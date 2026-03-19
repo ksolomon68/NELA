@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs & Services - NELA</title>
+    <meta name="description"
+        content="Comprehensive sickle cell support programs including patient navigation, education, and community assistance across Northeast Louisiana.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .programs-hero {
+            padding: calc(100px + var(--space-xl)) 0 var(--space-xl);
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+            text-align: center;
+        }
+
+        .program-detail-section {
+            padding: var(--space-2xl) 0;
+        }
+
+        .program-detail-section:nth-child(even) {
+            background: var(--color-off-white);
+        }
+
+        .program-layout-flex {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+            margin-top: var(--space-xl);
+        }
+
+        .program-layout-flex.reverse {
+            direction: rtl;
+        }
+
+        .program-layout-flex.reverse>* {
+            direction: ltr;
+        }
+
+        .program-image-wrapper {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .program-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .program-content-wrapper h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: var(--space-md);
+        }
+
+        .program-content-wrapper p {
+            font-size: 1.125rem;
+            line-height: 1.9;
+            color: var(--color-slate);
+            margin-bottom: var(--space-md);
+        }
+
+        .program-features-list {
+            list-style: none;
+            margin-top: var(--space-lg);
+        }
+
+        .program-features-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            padding: var(--space-sm) 0;
+            font-size: 1.125rem;
+            color: var(--color-slate-dark);
+        }
+
+        .program-features-list svg {
+            width: 24px;
+            height: 24px;
+            color: var(--color-primary);
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 1024px) {
+            .program-layout-flex {
+                grid-template-columns: 1fr;
+            }
+
+            .program-layout-flex.reverse {
+                direction: ltr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav scrolled" id="mainNav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="logo.jpg" alt="NELA Logo" class="nav-logo-image">
+                <span><span class="logo-accent">NEL</span>A</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="sickle-cell.html" class="nav-link">Sickle Cell</a></li>
+                    <li><a href="programs.html" class="nav-link active">Programs</a></li>
+                    <li><a href="sponsorship.html" class="nav-link">Support Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="contact.html#donate" class="btn-donate">Donate Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="programs-hero">
+        <div class="container-narrow">
+            <h1
+                style="font-size: clamp(2.5rem, 6vw, 5rem); color: var(--color-white); margin-bottom: var(--space-md); font-family: var(--font-display); font-weight: 900;">
+                Our Programs & Services</h1>
+            <p style="font-size: 1.25rem; color: rgba(255, 255, 255, 0.9);">Comprehensive support for every stage of the
+                sickle cell journey</p>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="vision-section">
+        <div class="container-narrow">
+            <p class="vision-text">
+                Enabling individuals with sickle cell anemia to live their lives to the fullest extent not compromised
+                by their disease and its side effects is the most important goal of our organization. We increase
+                knowledge about sickle cell disease to the people in the 12 parishes we serve. We seek to support,
+                empower, and provide high quality resources to our community in a safe and secure environment.
+            </p>
+        </div>
+    </section>
+
+    <!-- Education Program -->
+    <section class="program-detail-section" id="education">
+        <div class="container">
+            <div class="program-layout-flex">
+                <div class="program-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=2070&auto=format&fit=crop"
+                        alt="Educational presentation in classroom">
+                </div>
+                <div class="program-content-wrapper">
+                    <div class="section-tag">Education</div>
+                    <h2>School/Medical Provider Presentations</h2>
+                    <p>
+                        Knowledge is power in the fight against sickle cell disease. Our education program reaches
+                        thousands of students, families, and healthcare providers each year, raising awareness about
+                        genetic inheritance, trait detection, and the importance of early screening.
+                    </p>
+                    <p>
+                        With our organization's mission always in mind, we strive to find new strategies for dealing
+                        with this challenge. We take education very seriously, and our team is working each and every
+                        day to make a positive impact.
+                    </p>
+                    <ul class="program-features-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>School-based educational presentations across 12 parishes</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Healthcare provider training and resources</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Genetic counseling and trait information</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Community awareness campaigns</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Navigation -->
+    <section class="program-detail-section" id="navigation">
+        <div class="container">
+            <div class="program-layout-flex reverse">
+                <div class="program-content-wrapper">
+                    <div class="section-tag">Patient Navigation</div>
+                    <h2>One Step at a Time</h2>
+                    <p>
+                        Our patient navigation program serves as a lifeline, connecting individuals with the
+                        comprehensive care and resources they need to thrive. We understand that managing sickle cell
+                        disease extends far beyond medical treatment—it requires navigating complex healthcare systems,
+                        accessing financial assistance, and finding community support.
+                    </p>
+                    <p>
+                        We provide counseling, social services and patient assistance for the purpose of improving the
+                        quality of life for persons with sickle cell disease, sickle cell trait and their families.
+                    </p>
+                    <ul class="program-features-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Personalized counseling and care coordination</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Connection to medical specialists and treatment centers</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Social services referrals and advocacy</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Insurance and benefits assistance</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="program-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2070&auto=format&fit=crop"
+                        alt="Healthcare counseling and support">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Support -->
+    <section class="program-detail-section" id="support">
+        <div class="container">
+            <div class="program-layout-flex">
+                <div class="program-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?q=80&w=2073&auto=format&fit=crop"
+                        alt="Community support and assistance">
+                </div>
+                <div class="program-content-wrapper">
+                    <div class="section-tag">Community Support</div>
+                    <h2>Direct Assistance Programs</h2>
+                    <p>
+                        We believe that no warrior should face barriers to basic necessities. Our community support
+                        program provides direct, tangible assistance to individuals and families in crisis, ensuring
+                        that medication, housing, and food security never stand in the way of health and dignity.
+                    </p>
+                    <p>
+                        From emergency housing assistance to food security programs, from genetic counseling to
+                        community outreach, we meet people where they are and walk alongside them every step of the way.
+                    </p>
+                    <ul class="program-features-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Prescription assistance and medication support</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Emergency housing stability assistance</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Food security programs and meal assistance</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Transportation support for medical appointments</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Crisis intervention and emergency resources</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-grid" style="grid-template-columns: 1fr; text-align: center;">
+                <div class="newsletter-content">
+                    <h2 class="newsletter-title">Need Support? We're Here to Help</h2>
+                    <p class="newsletter-description" style="max-width: 700px; margin: 0 auto var(--space-lg);">
+                        If you or a loved one is living with sickle cell disease, our team is ready to connect you with
+                        the resources and support you need.
+                    </p>
+                    <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
+                        <a href="contact.html" class="btn btn-primary-large">Contact Us Today</a>
+                        <a href="tel:318-322-0896" class="btn btn-outline-dark">Call: 318-322-0896</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-main">
+                    <h3 class="footer-logo">NELA</h3>
+                    <p class="footer-tagline">Making a difference today.</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/nelasicklecellanemiafoundation" aria-label="Facebook"
+                            target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/nelasicklecell/" aria-label="Instagram" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                        <a href="https://twitter.com/nelasicklecell" aria-label="Twitter" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="sickle-cell.html">Sickle Cell</a></li>
+                        <li><a href="programs.html">Our Programs</a></li>
+                        <li><a href="sponsorship.html">Support Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact</h4>
+                    <address class="footer-address">
+                        <p>1604 Winnsboro Road<br>Monroe, LA 71202</p>
+                        <p><a href="tel:318-322-0896">318-322-0896</a></p>
+                        <p><a href="mailto:info@monroesicklecell.org">info@monroesicklecell.org</a></p>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 by Northeast Louisiana Sickle Cell Anemia Foundation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

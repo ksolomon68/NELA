@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NELA - Northeast Louisiana Sickle Cell Anemia Foundation</title>
+    <meta name="description"
+        content="Making a difference today. Enabling individuals with sickle cell anemia to live their lives to the fullest extent.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo" aria-label="NELA Home">
+                <img src="logo.jpg" alt="NELA Logo" class="nav-logo-image">
+                <span><span class="logo-accent">NE</span>LA</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="sickle-cell.html" class="nav-link">Sickle Cell</a></li>
+                    <li><a href="programs.html" class="nav-link">Programs</a></li>
+                    <li><a href="sponsorship.html" class="nav-link">Support Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="contact.html#donate" class="btn-donate">Donate Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <img src="hero-image.jpg" alt="Person walking towards hope and healing" class="hero-image">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content-wrapper">
+            <div class="hero-content">
+                <h1 class="hero-title">Northeast Louisiana<br>Sickle Cell Anemia<br>Foundation</h1>
+                <p class="hero-tagline">Making a Difference Today</p>
+                <div class="hero-buttons">
+                    <a href="contact.html#donate" class="btn btn-primary-large">Support Our Mission</a>
+                    <a href="programs.html" class="btn btn-outline-large">Our Programs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Statement -->
+    <section class="vision-section">
+        <div class="container-narrow">
+            <h2 class="vision-title">Vision Statement</h2>
+            <p class="vision-text">
+                Northeast Louisiana Sickle Cell Anemia Foundation (NELA) endeavors to remove socioeconomic and medical
+                barriers presented by Sickle Cell Anemia. We strive to maximize the enjoyment of the lives of the
+                individuals, families, and community we serve.
+            </p>
+        </div>
+    </section>
+
+    <!-- What We Do -->
+    <section class="what-we-do">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Mission</span>
+                <h2 class="section-title">What We Do</h2>
+                <p class="section-subtitle">Making A Difference</p>
+            </div>
+
+            <div class="mission-content">
+                <div class="mission-text">
+                    <p>
+                        Enabling individuals with sickle cell anemia to live their lives to the fullest extent not
+                        compromised by their disease and its side effects is the most important goal of our
+                        organization. We increase knowledge about sickle cell disease to the people in the 12 parishes
+                        we serve. We seek to support, empower, and provide high quality resources to our community in a
+                        safe and secure environment.
+                    </p>
+                </div>
+                <div class="mission-image">
+                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?q=80&w=2073&auto=format&fit=crop"
+                        alt="Community support and empowerment">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Programs -->
+    <section class="core-programs">
+        <div class="container">
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-number">01</div>
+                    <h3 class="program-title">Education</h3>
+                    <p class="program-description">School/Medical provider presentations</p>
+                    <p class="program-detail">
+                        With our organization's mission always in mind, we strive to find new strategies for dealing
+                        with this challenge. We take education very seriously, and our team is working each and every
+                        day to make a positive impact.
+                    </p>
+                    <a href="programs.html#education" class="program-link">Learn More →</a>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-number">02</div>
+                    <h3 class="program-title">Patient Navigation</h3>
+                    <p class="program-description">One Step at a Time</p>
+                    <p class="program-detail">
+                        Provide counseling, social services and patient assistance for the purpose of improving the
+                        quality of life for persons with sickle cell disease, sickle cell trait and their families.
+                    </p>
+                    <a href="programs.html#navigation" class="program-link">Learn More →</a>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-number">03</div>
+                    <h3 class="program-title">Community Support</h3>
+                    <p class="program-description">Direct Assistance</p>
+                    <p class="program-detail">
+                        Comprehensive support services including prescription assistance, housing stability, food
+                        security, and emergency support for families in our community.
+                    </p>
+                    <a href="programs.html#support" class="program-link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parishes Served -->
+    <section class="parishes-section">
+        <div class="container">
+            <h2 class="parishes-title">Parishes Served</h2>
+            <div class="parishes-list">
+                <span class="parish">Caldwell</span>
+                <span class="parish-separator">•</span>
+                <span class="parish">East Carroll</span>
+                <span class="parish-separator">•</span>
+                <span class="parish">Franklin</span>
+                <span class="parish-separator">•</span>
+                <span class="parish">Jackson</span>
+                <span class="parish-separator">•</span>
+                <span class="parish">Lincoln</span>
+                <span class="parish-separator">•</span>
+                <span class="parish">Madison</span>
+                <span class="parish-separator">•</span>
+                <span class="parish">Morehouse</span>
+                <span class="parish-separator">•</span>
+                <span class="parish">Ouachita</span>
+                <span class="parish-separator">•</span>
+                <span class="parish">Richland</span>
+                <span class="parish-separator">•</span>
+                <span class="parish">Tensas</span>
+                <span class="parish-separator">•</span>
+                <span class="parish">Union</span>
+                <span class="parish-separator">•</span>
+                <span class="parish">West Carroll</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Annual Banquet -->
+    <section class="banquet-section">
+        <div class="container">
+            <div class="banquet-content">
+                <div class="banquet-image">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=2069&auto=format&fit=crop"
+                        alt="Elegant banquet event">
+                </div>
+                <div class="banquet-info">
+                    <span class="banquet-label">Save The Date!</span>
+                    <h2 class="banquet-title">43rd Annual Sickle Cell Banquet</h2>
+                    <p class="banquet-description">
+                        Join us in celebrating over four decades of community impact and honoring the warriors who
+                        inspire us every day.
+                    </p>
+                    <a href="contact.html" class="btn btn-primary">Get Event Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsorship Tiers -->
+    <section class="sponsors-section">
+        <div class="container">
+            <h2 class="sponsors-title">Our Sponsors</h2>
+            <p class="sponsors-subtitle">Thank you to our generous supporters</p>
+
+            <div class="sponsor-tiers">
+                <!-- Corporate Tier -->
+                <div class="sponsor-tier">
+                    <div class="tier-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path
+                                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                        </svg>
+                    </div>
+                    <h3 class="tier-name">CORPORATION</h3>
+                    <p class="tier-level">Corporate Sponsor</p>
+                </div>
+
+                <!-- Organization Tier -->
+                <div class="sponsor-tier">
+                    <div class="tier-icon tier-gold">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3 class="tier-name">ORGANIZATIONS</h3>
+                    <p class="tier-level">Partner Member</p>
+                </div>
+
+                <!-- Board Tier -->
+                <div class="sponsor-tier">
+                    <div class="tier-icon tier-silver">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <polygon
+                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg>
+                    </div>
+                    <h3 class="tier-name">BOARD MEMBER</h3>
+                    <p class="tier-level">Leadership Level</p>
+                </div>
+
+                <!-- Advisory Tier -->
+                <div class="sponsor-tier">
+                    <div class="tier-icon tier-bronze">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                    </div>
+                    <h3 class="tier-name">ADVISORY BOARD</h3>
+                    <p class="tier-level">Advisory Member</p>
+                </div>
+
+                <!-- Active Tier -->
+                <div class="sponsor-tier">
+                    <div class="tier-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </div>
+                    <h3 class="tier-name">ACTIVE MEMBER</h3>
+                    <p class="tier-level">Community Voice</p>
+                </div>
+            </div>
+
+            <div class="sponsors-cta">
+                <p>Become a sponsor and make a lasting impact in our community</p>
+                <a href="sponsorship.html" class="btn btn-outline">View Sponsorship Opportunities</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section" id="newsletter">
+        <div class="container">
+            <div class="newsletter-grid">
+                <div class="newsletter-content">
+                    <h2 class="newsletter-title">Get Our Newsletter</h2>
+                    <p class="newsletter-description">
+                        Receive need-to-know updates about our programs, events, and impact in your email inbox.
+                    </p>
+                </div>
+                <div class="newsletter-form-wrapper">
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email address" required aria-label="Email address">
+                        <button type="submit" class="btn btn-primary">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-main">
+                    <h3 class="footer-logo">NELA</h3>
+                    <p class="footer-tagline">Making a difference today.</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/nelasicklecellanemiafoundation" aria-label="Facebook"
+                            target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/nelasicklecell/" aria-label="Instagram" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                        <a href="https://twitter.com/nelasicklecell" aria-label="Twitter" target="_blank"
+                            rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="sickle-cell.html">Sickle Cell</a></li>
+                        <li><a href="programs.html">Our Programs</a></li>
+                        <li><a href="sponsorship.html">Support Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact</h4>
+                    <address class="footer-address">
+                        <p>1604 Winnsboro Road<br>Monroe, LA 71202</p>
+                        <p><a href="tel:318-322-0896">318-322-0896</a></p>
+                        <p><a href="mailto:info@monroesicklecell.org">info@monroesicklecell.org</a></p>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 by Northeast Louisiana Sickle Cell Anemia Foundation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
