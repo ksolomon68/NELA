@@ -145,6 +145,7 @@
             outline: none;
             border-color: var(--color-primary);
             background: var(--color-white);
+            box-shadow: 0 0 0 4px var(--color-primary-glow);
         }
 
         .form-textarea {
@@ -194,6 +195,7 @@
             color: var(--color-white);
             cursor: pointer;
             transition: var(--transition);
+            font-family: var(--font-body);
         }
 
         .donate-amount-btn:hover,
@@ -212,6 +214,11 @@
             width: 100%;
             text-align: center;
             transition: var(--transition);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            display: block;
         }
 
         .btn-white:hover {
@@ -237,258 +244,291 @@
 </head>
 
 <body>
+    <!-- Scroll progress indicator -->
+    <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Page scroll progress"
+        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
     <!-- Navigation -->
-    <nav class="nav scrolled" id="mainNav">
+    <nav class="nav scrolled" id="mainNav" role="navigation" aria-label="Main navigation">
         <div class="nav-container">
-            <a href="index.html" class="nav-logo">
+            <a href="index.html" class="nav-logo" aria-label="NELA Home">
                 <img src="logo.jpg" alt="NELA Logo" class="nav-logo-image">
-                <span><span class="logo-accent">NEL</span>A</span>
+                <span><span class="logo-accent">NE</span>LA</span>
             </a>
-            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="nav-menu">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
-            <div class="nav-menu">
+            <div class="nav-menu" id="nav-menu">
                 <ul class="nav-links">
                     <li><a href="index.html" class="nav-link">Home</a></li>
                     <li><a href="about.html" class="nav-link">About</a></li>
                     <li><a href="sickle-cell.html" class="nav-link">Sickle Cell</a></li>
                     <li><a href="programs.html" class="nav-link">Programs</a></li>
                     <li><a href="sponsorship.html" class="nav-link">Support Us</a></li>
-                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                    <li><a href="contact.html" class="nav-link active" aria-current="page">Contact</a></li>
                 </ul>
                 <a href="contact.html#donate" class="btn-donate">Donate Now</a>
             </div>
         </div>
     </nav>
 
-    <!-- Page Hero -->
-    <section class="contact-hero">
-        <div class="container-narrow">
-            <h1
-                style="font-size: clamp(2.5rem, 6vw, 5rem); color: var(--color-white); margin-bottom: var(--space-md); font-family: var(--font-display); font-weight: 900;">
-                Get in Touch</h1>
-            <p style="font-size: 1.25rem; color: rgba(255, 255, 255, 0.9);">We're here to support you every step of the
-                way</p>
-        </div>
-    </section>
+    <main id="main-content" tabindex="-1">
 
-    <!-- Contact Section -->
-    <section class="contact-main">
-        <div class="container">
-            <div class="contact-layout">
-                <!-- Contact Info -->
-                <div class="contact-info-side">
-                    <h2>Let's Connect</h2>
-                    <p>
-                        Whether you need support services, want to get involved, or have questions about our programs,
-                        we're here to help.
-                    </p>
+        <!-- Page Hero -->
+        <section class="contact-hero" aria-labelledby="contact-hero-heading">
+            <div class="container-narrow">
+                <h1 id="contact-hero-heading"
+                    style="font-size: clamp(2.5rem, 6vw, 5rem); color: var(--color-white); margin-bottom: var(--space-md); font-family: var(--font-display); font-weight: 900;">
+                    Get in Touch</h1>
+                <p style="font-size: 1.25rem; color: rgba(255, 255, 255, 0.9);">We're here to support you every step of
+                    the way</p>
+            </div>
+        </section>
 
-                    <div class="contact-item">
-                        <div class="contact-item-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
+        <!-- Contact Section -->
+        <section class="contact-main" aria-labelledby="contact-section-heading">
+            <div class="container">
+                <h2 class="sr-only" id="contact-section-heading">Contact information and message form</h2>
+                <div class="contact-layout">
+                    <!-- Contact Info -->
+                    <div class="contact-info-side">
+                        <h3 style="font-size: 2rem; color: var(--color-white); margin-bottom: var(--space-md);">Let's
+                            Connect</h3>
+                        <p>
+                            Whether you need support services, want to get involved, or have questions about our
+                            programs, we're here to help.
+                        </p>
+
+                        <div class="contact-item">
+                            <div class="contact-item-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-item-label">Visit Us</div>
+                                <address class="contact-item-value" style="font-style: normal;">
+                                    1604 Winnsboro Road<br>
+                                    Monroe, LA 71202
+                                </address>
+                            </div>
                         </div>
-                        <div>
-                            <div class="contact-item-label">Visit Us</div>
-                            <div class="contact-item-value">
-                                1604 Winnsboro Road<br>
-                                Monroe, LA 71202
+
+                        <div class="contact-item">
+                            <div class="contact-item-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-item-label">Call Us</div>
+                                <div class="contact-item-value">
+                                    <a href="tel:318-322-0896">318-322-0896</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-item-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-item-label">Email Us</div>
+                                <div class="contact-item-value">
+                                    <a href="mailto:info@monroesicklecell.org">info@monroesicklecell.org</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-item-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-item-label">Office Hours</div>
+                                <div class="contact-item-value">
+                                    Monday – Friday<br>
+                                    9:00 AM – 5:00 PM
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="contact-item">
-                        <div class="contact-item-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path
-                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                                </path>
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="contact-item-label">Call Us</div>
-                            <div class="contact-item-value">
-                                <a href="tel:318-322-0896">318-322-0896</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-item-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                                </path>
-                                <polyline points="22,6 12,13 2,6"></polyline>
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="contact-item-label">Email Us</div>
-                            <div class="contact-item-value">
-                                <a href="mailto:info@monroesicklecell.org">info@monroesicklecell.org</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-item-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="contact-item-label">Office Hours</div>
-                            <div class="contact-item-value">
-                                Monday - Friday<br>
-                                9:00 AM - 5:00 PM
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Forms -->
-                <div class="contact-forms-side">
                     <!-- Contact Form -->
-                    <div class="contact-form-card">
-                        <h2>Send Us a Message</h2>
-                        <form>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="first-name" class="form-label">First Name</label>
-                                    <input type="text" id="first-name" class="form-input" required>
+                    <div class="contact-forms-side">
+                        <div class="contact-form-card">
+                            <h2>Send Us a Message</h2>
+                            <form aria-label="Contact form" novalidate>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="first-name" class="form-label">First Name <span
+                                                aria-hidden="true">*</span></label>
+                                        <input type="text" id="first-name" name="first-name" class="form-input"
+                                            required aria-required="true" autocomplete="given-name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="last-name" class="form-label">Last Name <span
+                                                aria-hidden="true">*</span></label>
+                                        <input type="text" id="last-name" name="last-name" class="form-input" required
+                                            aria-required="true" autocomplete="family-name">
+                                    </div>
                                 </div>
+
                                 <div class="form-group">
-                                    <label for="last-name" class="form-label">Last Name</label>
-                                    <input type="text" id="last-name" class="form-input" required>
+                                    <label for="email" class="form-label">Email Address <span
+                                            aria-hidden="true">*</span></label>
+                                    <input type="email" id="email" name="email" class="form-input" required
+                                        aria-required="true" autocomplete="email">
                                 </div>
-                            </div>
 
-                            <div class="form-group">
-                                <label for="email" class="form-label">Email Address</label>
-                                <input type="email" id="email" class="form-input" required>
-                            </div>
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Phone Number
+                                        <span style="font-weight: 400; color: var(--color-slate-light);">(Optional)</span>
+                                    </label>
+                                    <input type="tel" id="phone" name="phone" class="form-input"
+                                        autocomplete="tel">
+                                </div>
 
-                            <div class="form-group">
-                                <label for="phone" class="form-label">Phone Number (Optional)</label>
-                                <input type="tel" id="phone" class="form-input">
-                            </div>
+                                <div class="form-group">
+                                    <label for="subject" class="form-label">Subject <span
+                                            aria-hidden="true">*</span></label>
+                                    <select id="subject" name="subject" class="form-select" required
+                                        aria-required="true">
+                                        <option value="">Select a topic</option>
+                                        <option value="patient-services">Patient Services</option>
+                                        <option value="volunteer">Volunteer Opportunities</option>
+                                        <option value="donation">Donation Inquiry</option>
+                                        <option value="education">Educational Programs</option>
+                                        <option value="general">General Question</option>
+                                    </select>
+                                </div>
 
-                            <div class="form-group">
-                                <label for="subject" class="form-label">Subject</label>
-                                <select id="subject" class="form-select" required>
-                                    <option value="">Select a topic</option>
-                                    <option value="patient-services">Patient Services</option>
-                                    <option value="volunteer">Volunteer Opportunities</option>
-                                    <option value="donation">Donation Inquiry</option>
-                                    <option value="education">Educational Programs</option>
-                                    <option value="general">General Question</option>
-                                </select>
-                            </div>
+                                <div class="form-group">
+                                    <label for="message" class="form-label">Message <span
+                                            aria-hidden="true">*</span></label>
+                                    <textarea id="message" name="message" class="form-textarea" required
+                                        aria-required="true"></textarea>
+                                </div>
 
-                            <div class="form-group">
-                                <label for="message" class="form-label">Message</label>
-                                <textarea id="message" class="form-textarea" required></textarea>
-                            </div>
-
-                            <button type="submit" class="btn btn-primary"
-                                style="width: 100%; font-size: 1.1rem; padding: 1.25rem;">Send Message</button>
-                        </form>
+                                <button type="submit" class="btn btn-primary"
+                                    style="width: 100%; font-size: 1.1rem; padding: 1.25rem;">Send Message</button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Donate Section -->
-    <section class="newsletter-section" id="donate" style="padding: 0; padding-bottom: var(--space-2xl);">
-        <div class="container">
-            <div class="donate-card">
-                <div style="text-align: center; margin-bottom: var(--space-xl);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        style="width: 80px; height: 80px; color: rgba(255, 255, 255, 0.9); margin: 0 auto var(--space-md);">
-                        <path
-                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                    </svg>
-                </div>
-
-                <h2 style="text-align: center;">Support Our Mission</h2>
-                <p style="text-align: center; max-width: 700px; margin: 0 auto var(--space-xl);">
-                    Your generous donation helps us continue providing vital services to sickle cell warriors across
-                    Northeast Louisiana. Every contribution makes a difference.
-                </p>
-
-                <div class="donate-amounts">
-                    <button class="donate-amount-btn" data-amount="50">$50</button>
-                    <button class="donate-amount-btn" data-amount="100">$100</button>
-                    <button class="donate-amount-btn" data-amount="250">$250</button>
-                    <button class="donate-amount-btn" data-amount="500">$500</button>
-                </div>
-
-                <form>
-                    <div class="form-group">
-                        <label for="donate-amount" class="form-label" style="color: var(--color-white);">Donation
-                            Amount</label>
-                        <input type="number" id="donate-amount" class="form-input" placeholder="Enter custom amount"
-                            min="1" style="font-size: 1.25rem; padding: 1.25rem 1.5rem;">
+        <!-- Donate Section -->
+        <section style="padding: 0; padding-bottom: var(--space-2xl);" id="donate" aria-labelledby="donate-heading">
+            <div class="container">
+                <div class="donate-card">
+                    <div style="text-align: center; margin-bottom: var(--space-xl);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            style="width: 80px; height: 80px; color: rgba(255, 255, 255, 0.9); margin: 0 auto var(--space-md);"
+                            aria-hidden="true">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
                     </div>
 
-                    <button type="submit" class="btn-white">Continue to Payment</button>
-                </form>
-
-                <p
-                    style="text-align: center; margin-top: var(--space-lg); font-size: 0.95rem; color: rgba(255, 255, 255, 0.8);">
-                    NELA is a 501(c)(3) nonprofit organization. Your donation is tax-deductible to the full extent
-                    allowed by law.
-                </p>
-
-                <div
-                    style="margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: 1px solid rgba(255, 255, 255, 0.2);">
-                    <h3 style="color: var(--color-white); margin-bottom: var(--space-md);">Other Ways to Give</h3>
-                    <ul style="list-style: none; color: rgba(255, 255, 255, 0.9); line-height: 2;">
-                        <li>• Mail a check to our office</li>
-                        <li>• Employer matching programs</li>
-                        <li>• Planned giving and bequests</li>
-                        <li>• In-kind donations</li>
-                    </ul>
-                    <p style="margin-top: var(--space-md); color: rgba(255, 255, 255, 0.9);">
-                        For more information, call us at <a href="tel:318-322-0896"
-                            style="color: var(--color-white); font-weight: 700; text-decoration: underline;">318-322-0896</a>.
+                    <h2 id="donate-heading" style="text-align: center;">Support Our Mission</h2>
+                    <p style="text-align: center; max-width: 700px; margin: 0 auto var(--space-xl);">
+                        Your generous donation helps us continue providing vital services to sickle cell warriors across
+                        Northeast Louisiana. Every contribution makes a difference.
                     </p>
+
+                    <fieldset style="border: none; padding: 0; margin: 0 0 var(--space-lg);">
+                        <legend class="sr-only">Choose a donation amount</legend>
+                        <div class="donate-amounts">
+                            <button class="donate-amount-btn" type="button" data-amount="50"
+                                aria-label="Donate $50">$50</button>
+                            <button class="donate-amount-btn" type="button" data-amount="100"
+                                aria-label="Donate $100">$100</button>
+                            <button class="donate-amount-btn" type="button" data-amount="250"
+                                aria-label="Donate $250">$250</button>
+                            <button class="donate-amount-btn" type="button" data-amount="500"
+                                aria-label="Donate $500">$500</button>
+                        </div>
+                    </fieldset>
+
+                    <form aria-label="Donation form" novalidate>
+                        <div class="form-group">
+                            <label for="donate-amount" class="form-label" style="color: var(--color-white);">Custom
+                                Donation Amount</label>
+                            <input type="number" id="donate-amount" name="donate-amount" class="form-input"
+                                placeholder="Enter amount in dollars" min="1"
+                                style="font-size: 1.25rem; padding: 1.25rem 1.5rem;" aria-describedby="donate-note">
+                        </div>
+
+                        <button type="submit" class="btn-white">Continue to Payment</button>
+                    </form>
+
+                    <p id="donate-note"
+                        style="text-align: center; margin-top: var(--space-lg); font-size: 0.95rem; color: rgba(255, 255, 255, 0.85);">
+                        NELA is a 501(c)(3) nonprofit organization. Your donation is tax-deductible to the full extent
+                        allowed by law.
+                    </p>
+
+                    <div
+                        style="margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: 1px solid rgba(255, 255, 255, 0.2);">
+                        <h3 style="color: var(--color-white); margin-bottom: var(--space-md);">Other Ways to Give</h3>
+                        <ul style="list-style: none; color: rgba(255, 255, 255, 0.9); line-height: 2;">
+                            <li>• Mail a check to our office</li>
+                            <li>• Employer matching programs</li>
+                            <li>• Planned giving and bequests</li>
+                            <li>• In-kind donations</li>
+                        </ul>
+                        <p style="margin-top: var(--space-md); color: rgba(255, 255, 255, 0.9);">
+                            For more information, call us at <a href="tel:318-322-0896"
+                                style="color: var(--color-white); font-weight: 700; text-decoration: underline;">318-322-0896</a>.
+                        </p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+    </main>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer" role="contentinfo">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col footer-main">
-                    <h3 class="footer-logo">NELA</h3>
+                    <h2 class="footer-logo">NELA</h2>
                     <p class="footer-tagline">Making a difference today.</p>
-                    <div class="footer-social">
-                        <a href="https://www.facebook.com/nelasicklecellanemiafoundation" aria-label="Facebook"
-                            target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
+                    <div class="footer-social" aria-label="Social media links">
+                        <a href="https://www.facebook.com/nelasicklecellanemiafoundation" aria-label="NELA on Facebook"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                             </svg>
                         </a>
-                        <a href="https://www.instagram.com/nelasicklecell/" aria-label="Instagram" target="_blank"
-                            rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
+                        <a href="https://www.instagram.com/nelasicklecell/" aria-label="NELA on Instagram"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                             </svg>
                         </a>
-                        <a href="https://twitter.com/nelasicklecell" aria-label="Twitter" target="_blank"
-                            rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
+                        <a href="https://twitter.com/nelasicklecell" aria-label="NELA on Twitter" target="_blank"
+                            rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path
                                     d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
                             </svg>
@@ -497,7 +537,7 @@
                 </div>
 
                 <div class="footer-col">
-                    <h4 class="footer-heading">Quick Links</h4>
+                    <h3 class="footer-heading">Quick Links</h3>
                     <ul class="footer-links">
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="sickle-cell.html">Sickle Cell</a></li>
@@ -508,7 +548,7 @@
                 </div>
 
                 <div class="footer-col">
-                    <h4 class="footer-heading">Contact</h4>
+                    <h3 class="footer-heading">Contact</h3>
                     <address class="footer-address">
                         <p>1604 Winnsboro Road<br>Monroe, LA 71202</p>
                         <p><a href="tel:318-322-0896">318-322-0896</a></p>

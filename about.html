@@ -93,22 +93,27 @@
 </head>
 
 <body>
+    <!-- Scroll progress indicator -->
+    <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Page scroll progress"
+        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
     <!-- Navigation -->
-    <nav class="nav scrolled" id="mainNav">
+    <nav class="nav scrolled" id="mainNav" role="navigation" aria-label="Main navigation">
         <div class="nav-container">
-            <a href="index.html" class="nav-logo">
+            <a href="index.html" class="nav-logo" aria-label="NELA Home">
                 <img src="logo.jpg" alt="NELA Logo" class="nav-logo-image">
-                <span><span class="logo-accent">NEL</span>A</span>
+                <span><span class="logo-accent">NE</span>LA</span>
             </a>
-            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"
+                aria-controls="nav-menu">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
-            <div class="nav-menu">
+            <div class="nav-menu" id="nav-menu">
                 <ul class="nav-links">
                     <li><a href="index.html" class="nav-link">Home</a></li>
-                    <li><a href="about.html" class="nav-link active">About</a></li>
+                    <li><a href="about.html" class="nav-link active" aria-current="page">About</a></li>
                     <li><a href="sickle-cell.html" class="nav-link">Sickle Cell</a></li>
                     <li><a href="programs.html" class="nav-link">Programs</a></li>
                     <li><a href="sponsorship.html" class="nav-link">Support Us</a></li>
@@ -119,179 +124,184 @@
         </div>
     </nav>
 
-    <!-- Page Hero -->
-    <section class="page-hero-about">
-        <div class="container-narrow">
-            <h1
-                style="font-size: clamp(2.5rem, 6vw, 5rem); color: var(--color-white); margin-bottom: var(--space-md); font-family: var(--font-display); font-weight: 900;">
-                Our History & Mission</h1>
-            <p style="font-size: 1.25rem; color: rgba(255, 255, 255, 0.85);">Four decades of compassionate service to
-                Northeast Louisiana</p>
-        </div>
-    </section>
+    <main id="main-content" tabindex="-1">
 
-    <!-- History Section -->
-    <section class="history-section">
-        <div class="container">
-            <div class="history-content">
-                <h2 class="history-title">A Legacy of Empowerment</h2>
-
-                <div class="history-text">
-                    <p
-                        style="font-size: 1.25rem; font-weight: 500; color: var(--color-navy); margin-bottom: var(--space-lg);">
-                        Since 1982, the Northeast Louisiana Sickle Cell Anemia Foundation has stood as a beacon of hope
-                        and support for individuals and families affected by sickle cell disease throughout our region.
-                    </p>
-
-                    <p>
-                        For 43 years, we have dedicated ourselves to removing the socioeconomic and medical barriers
-                        that too often stand between patients and the care they deserve. Our work is rooted in the
-                        fundamental belief that every person living with sickle cell disease deserves dignity,
-                        comprehensive support, and access to life-changing resources.
-                    </p>
-
-                    <p>
-                        We serve as more than a foundation—we are advocates, educators, and partners in the journey.
-                        Through personalized patient navigation, we connect individuals with critical medical care,
-                        prescription assistance, and social services. Our educational programs reach schools and
-                        healthcare providers across the region, fostering understanding and early detection of this
-                        genetic condition.
-                    </p>
-
-                    <p>
-                        Every day, our team works tirelessly to ensure that no one faces this journey alone. From
-                        emergency housing assistance to food security programs, from genetic counseling to community
-                        outreach, we meet people where they are and walk alongside them every step of the way.
-                    </p>
-
-                    <p
-                        style="font-size: 1.25rem; font-weight: 500; color: var(--color-primary); margin-top: var(--space-lg);">
-                        Our mission is simple yet profound: to champion the journey and empower every warrior living
-                        with sickle cell disease in Northeast Louisiana.
-                    </p>
-                </div>
+        <!-- Page Hero -->
+        <section class="page-hero-about" aria-labelledby="about-hero-heading">
+            <div class="container-narrow">
+                <h1 id="about-hero-heading"
+                    style="font-size: clamp(2.5rem, 6vw, 5rem); color: var(--color-white); margin-bottom: var(--space-md); font-family: var(--font-display); font-weight: 900;">
+                    Our History & Mission</h1>
+                <p style="font-size: 1.25rem; color: rgba(255, 255, 255, 0.9);">Four decades of compassionate service to
+                    Northeast Louisiana</p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Serving 12 Parishes -->
-    <section class="parishes-detailed">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Service Area</span>
-                <h2 class="section-title">Serving 12 Parishes</h2>
-                <p class="section-subtitle">Our reach extends across Northeast Louisiana</p>
-            </div>
+        <!-- History Section -->
+        <section class="history-section" aria-labelledby="history-heading">
+            <div class="container">
+                <div class="history-content">
+                    <h2 class="history-title" id="history-heading">A Legacy of Empowerment</h2>
 
-            <div class="parishes-grid-detailed">
-                <div class="parish-card-detailed">
-                    <div class="parish-number-detail">01</div>
-                    <h3 class="parish-name-detail">Caldwell Parish</h3>
-                </div>
-                <div class="parish-card-detailed">
-                    <div class="parish-number-detail">02</div>
-                    <h3 class="parish-name-detail">East Carroll Parish</h3>
-                </div>
-                <div class="parish-card-detailed">
-                    <div class="parish-number-detail">03</div>
-                    <h3 class="parish-name-detail">Franklin Parish</h3>
-                </div>
-                <div class="parish-card-detailed">
-                    <div class="parish-number-detail">04</div>
-                    <h3 class="parish-name-detail">Jackson Parish</h3>
-                </div>
-                <div class="parish-card-detailed">
-                    <div class="parish-number-detail">05</div>
-                    <h3 class="parish-name-detail">Lincoln Parish</h3>
-                </div>
-                <div class="parish-card-detailed">
-                    <div class="parish-number-detail">06</div>
-                    <h3 class="parish-name-detail">Madison Parish</h3>
-                </div>
-                <div class="parish-card-detailed">
-                    <div class="parish-number-detail">07</div>
-                    <h3 class="parish-name-detail">Morehouse Parish</h3>
-                </div>
-                <div class="parish-card-detailed">
-                    <div class="parish-number-detail">08</div>
-                    <h3 class="parish-name-detail">Ouachita Parish</h3>
-                </div>
-                <div class="parish-card-detailed">
-                    <div class="parish-number-detail">09</div>
-                    <h3 class="parish-name-detail">Richland Parish</h3>
-                </div>
-                <div class="parish-card-detailed">
-                    <div class="parish-number-detail">10</div>
-                    <h3 class="parish-name-detail">Tensas Parish</h3>
-                </div>
-                <div class="parish-card-detailed">
-                    <div class="parish-number-detail">11</div>
-                    <h3 class="parish-name-detail">Union Parish</h3>
-                </div>
-                <div class="parish-card-detailed">
-                    <div class="parish-number-detail">12</div>
-                    <h3 class="parish-name-detail">West Carroll Parish</h3>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <div class="history-text">
+                        <p
+                            style="font-size: 1.25rem; font-weight: 500; color: var(--color-navy); margin-bottom: var(--space-lg);">
+                            Since 1982, the Northeast Louisiana Sickle Cell Anemia Foundation has stood as a beacon of
+                            hope and support for individuals and families affected by sickle cell disease throughout our
+                            region.
+                        </p>
 
-    <!-- Vision Statement -->
-    <section class="vision-section">
-        <div class="container-narrow">
-            <h2 class="vision-title">Our Vision</h2>
-            <p class="vision-text">
-                Northeast Louisiana Sickle Cell Anemia Foundation (NELA) endeavors to remove socioeconomic and medical
-                barriers presented by Sickle Cell Anemia. We strive to maximize the enjoyment of the lives of the
-                individuals, families, and community we serve.
-            </p>
-        </div>
-    </section>
+                        <p>
+                            For 43 years, we have dedicated ourselves to removing the socioeconomic and medical barriers
+                            that too often stand between patients and the care they deserve. Our work is rooted in the
+                            fundamental belief that every person living with sickle cell disease deserves dignity,
+                            comprehensive support, and access to life-changing resources.
+                        </p>
 
-    <!-- CTA -->
-    <section class="newsletter-section">
-        <div class="container">
-            <div class="newsletter-grid" style="grid-template-columns: 1fr; text-align: center;">
-                <div class="newsletter-content">
-                    <h2 class="newsletter-title">Join Our Mission</h2>
-                    <p class="newsletter-description" style="max-width: 700px; margin: 0 auto var(--space-lg);">
-                        Whether through volunteering, donating, or spreading awareness, you can help us continue our
-                        vital work in the community.
-                    </p>
-                    <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
-                        <a href="contact.html#donate" class="btn btn-primary-large">Support Our Work</a>
-                        <a href="contact.html" class="btn btn-outline-dark">Get Involved</a>
+                        <p>
+                            We serve as more than a foundation—we are advocates, educators, and partners in the journey.
+                            Through personalized patient navigation, we connect individuals with critical medical care,
+                            prescription assistance, and social services. Our educational programs reach schools and
+                            healthcare providers across the region, fostering understanding and early detection of this
+                            genetic condition.
+                        </p>
+
+                        <p>
+                            Every day, our team works tirelessly to ensure that no one faces this journey alone. From
+                            emergency housing assistance to food security programs, from genetic counseling to community
+                            outreach, we meet people where they are and walk alongside them every step of the way.
+                        </p>
+
+                        <p
+                            style="font-size: 1.25rem; font-weight: 500; color: var(--color-primary); margin-top: var(--space-lg);">
+                            Our mission is simple yet profound: to champion the journey and empower every warrior living
+                            with sickle cell disease in Northeast Louisiana.
+                        </p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Serving 12 Parishes -->
+        <section class="parishes-detailed" aria-labelledby="parishes-detail-heading">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Service Area</span>
+                    <h2 class="section-title" id="parishes-detail-heading">Serving 12 Parishes</h2>
+                    <p class="section-subtitle">Our reach extends across Northeast Louisiana</p>
+                </div>
+
+                <div class="parishes-grid-detailed">
+                    <div class="parish-card-detailed">
+                        <div class="parish-number-detail" aria-hidden="true">01</div>
+                        <h3 class="parish-name-detail">Caldwell Parish</h3>
+                    </div>
+                    <div class="parish-card-detailed">
+                        <div class="parish-number-detail" aria-hidden="true">02</div>
+                        <h3 class="parish-name-detail">East Carroll Parish</h3>
+                    </div>
+                    <div class="parish-card-detailed">
+                        <div class="parish-number-detail" aria-hidden="true">03</div>
+                        <h3 class="parish-name-detail">Franklin Parish</h3>
+                    </div>
+                    <div class="parish-card-detailed">
+                        <div class="parish-number-detail" aria-hidden="true">04</div>
+                        <h3 class="parish-name-detail">Jackson Parish</h3>
+                    </div>
+                    <div class="parish-card-detailed">
+                        <div class="parish-number-detail" aria-hidden="true">05</div>
+                        <h3 class="parish-name-detail">Lincoln Parish</h3>
+                    </div>
+                    <div class="parish-card-detailed">
+                        <div class="parish-number-detail" aria-hidden="true">06</div>
+                        <h3 class="parish-name-detail">Madison Parish</h3>
+                    </div>
+                    <div class="parish-card-detailed">
+                        <div class="parish-number-detail" aria-hidden="true">07</div>
+                        <h3 class="parish-name-detail">Morehouse Parish</h3>
+                    </div>
+                    <div class="parish-card-detailed">
+                        <div class="parish-number-detail" aria-hidden="true">08</div>
+                        <h3 class="parish-name-detail">Ouachita Parish</h3>
+                    </div>
+                    <div class="parish-card-detailed">
+                        <div class="parish-number-detail" aria-hidden="true">09</div>
+                        <h3 class="parish-name-detail">Richland Parish</h3>
+                    </div>
+                    <div class="parish-card-detailed">
+                        <div class="parish-number-detail" aria-hidden="true">10</div>
+                        <h3 class="parish-name-detail">Tensas Parish</h3>
+                    </div>
+                    <div class="parish-card-detailed">
+                        <div class="parish-number-detail" aria-hidden="true">11</div>
+                        <h3 class="parish-name-detail">Union Parish</h3>
+                    </div>
+                    <div class="parish-card-detailed">
+                        <div class="parish-number-detail" aria-hidden="true">12</div>
+                        <h3 class="parish-name-detail">West Carroll Parish</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision Statement -->
+        <section class="vision-section" aria-labelledby="vision-about-heading">
+            <div class="container-narrow">
+                <h2 class="vision-title" id="vision-about-heading">Our Vision</h2>
+                <p class="vision-text">
+                    Northeast Louisiana Sickle Cell Anemia Foundation (NELA) endeavors to remove socioeconomic and
+                    medical barriers presented by Sickle Cell Anemia. We strive to maximize the enjoyment of the lives
+                    of the individuals, families, and community we serve.
+                </p>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="newsletter-section" aria-labelledby="join-heading">
+            <div class="container">
+                <div class="newsletter-grid" style="grid-template-columns: 1fr; text-align: center;">
+                    <div class="newsletter-content">
+                        <h2 class="newsletter-title" id="join-heading">Join Our Mission</h2>
+                        <p class="newsletter-description" style="max-width: 700px; margin: 0 auto var(--space-lg);">
+                            Whether through volunteering, donating, or spreading awareness, you can help us continue our
+                            vital work in the community.
+                        </p>
+                        <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
+                            <a href="contact.html#donate" class="btn btn-primary-large">Support Our Work</a>
+                            <a href="contact.html" class="btn btn-outline-dark">Get Involved</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="footer" role="contentinfo">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col footer-main">
-                    <h3 class="footer-logo">NELA</h3>
+                    <h2 class="footer-logo">NELA</h2>
                     <p class="footer-tagline">Making a difference today.</p>
-                    <div class="footer-social">
-                        <a href="https://www.facebook.com/nelasicklecellanemiafoundation" aria-label="Facebook"
-                            target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
+                    <div class="footer-social" aria-label="Social media links">
+                        <a href="https://www.facebook.com/nelasicklecellanemiafoundation" aria-label="NELA on Facebook"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                             </svg>
                         </a>
-                        <a href="https://www.instagram.com/nelasicklecell/" aria-label="Instagram" target="_blank"
-                            rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
+                        <a href="https://www.instagram.com/nelasicklecell/" aria-label="NELA on Instagram"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                             </svg>
                         </a>
-                        <a href="https://twitter.com/nelasicklecell" aria-label="Twitter" target="_blank"
-                            rel="noopener">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
+                        <a href="https://twitter.com/nelasicklecell" aria-label="NELA on Twitter" target="_blank"
+                            rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path
                                     d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
                             </svg>
@@ -300,7 +310,7 @@
                 </div>
 
                 <div class="footer-col">
-                    <h4 class="footer-heading">Quick Links</h4>
+                    <h3 class="footer-heading">Quick Links</h3>
                     <ul class="footer-links">
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="sickle-cell.html">Sickle Cell</a></li>
@@ -311,7 +321,7 @@
                 </div>
 
                 <div class="footer-col">
-                    <h4 class="footer-heading">Contact</h4>
+                    <h3 class="footer-heading">Contact</h3>
                     <address class="footer-address">
                         <p>1604 Winnsboro Road<br>Monroe, LA 71202</p>
                         <p><a href="tel:318-322-0896">318-322-0896</a></p>
